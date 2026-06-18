@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Weather App</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <div class="app-wrapper">
+
+    <!-- Header bar -->
+    <header class="app-header">
+      <span class="app-logo">⛅ Skywatcher</span>
+      <button class="theme-toggle" id="themeToggle" title="Toggle dark mode" aria-label="Toggle dark mode">
+        <span class="theme-icon">🌙</span>
+      </button>
+    </header>
+
+    <!-- Date & Time -->
+    <div class="datetime-bar" id="datetimeBar">
+      <!-- Filled by JS -->
+    </div>
+
+    <!-- Main card -->
+    <main class="card">
+
+      <!-- Search row -->
+      <div class="search-row">
+        <input
+          type="text"
+          id="cityInput"
+          placeholder="Search city…"
+          autocomplete="off"
+          aria-label="City name"
+        />
+        <button class="btn-search" id="searchBtn" onclick="getWeather()" aria-label="Search weather">
+          Search
+        </button>
+        <button class="btn-locate" id="locateBtn" onclick="getLocationWeather()" title="Use my location" aria-label="Use my location">
+          📍
+        </button>
+      </div>
+
+      <!-- Weather display -->
+      <div id="weatherBox" class="weather-box" aria-live="polite">
+        <div class="placeholder-msg">Enter a city or use 📍 to get started.</div>
+      </div>
+
+    </main>
+
+    <!-- Search History -->
+    <section class="history-section" id="historySection" aria-label="Search history">
+      <div class="history-header">
+        <h3>Recent Searches</h3>
+        <button class="btn-clear" onclick="clearHistory()" aria-label="Clear history">Clear</button>
+      </div>
+      <div class="history-list" id="historyList">
+        <!-- Filled by JS -->
+      </div>
+    </section>
+
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
